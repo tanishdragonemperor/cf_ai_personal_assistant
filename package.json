@@ -1,0 +1,25 @@
+{
+  "name": "cf_ai_personal_assistant",
+  "version": "1.0.0",
+  "description": "AI-powered personal assistant built on Cloudflare platform",
+  "main": "src/workers/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "tsc",
+    "start": "npm run dev",
+    "pages:dev": "wrangler pages dev public --compatibility-date=2024-11-01",
+    "pages:deploy": "wrangler pages deploy public"
+  },
+  "keywords": ["ai", "cloudflare", "assistant", "chatbot", "productivity"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^3.78.0"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0"
+  }
+}

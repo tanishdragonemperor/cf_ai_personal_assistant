@@ -1,0 +1,37 @@
+name = "cf-ai-personal-assistant"
+main = "src/workers/index.ts"
+compatibility_date = "2024-11-01"
+
+[[workflows]]
+binding = "TASK_WORKFLOW"
+name = "task-workflow"
+class_name = "TaskWorkflow"
+
+[[durable_objects.bindings]]
+name = "ASSISTANT_STATE"
+class_name = "AssistantState"
+
+[[durable_objects.bindings]]
+name = "CONVERSATION_HISTORY"
+class_name = "ConversationHistory"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "assistant-db"
+database_id = "your-database-id"
+
+[[migrations]]
+tag = "v1"
+new_classes = [ "AssistantState", "ConversationHistory" ]
+
+[ai]
+binding = "AI"
+
+[env.production]
+workers_dev = false
+routes = [
+  { pattern = "cf-ai-assistant.example.com/*", zone_name = "example.com" }
+]
+
+[env.development]
+workers_dev = true
